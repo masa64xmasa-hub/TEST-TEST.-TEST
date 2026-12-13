@@ -439,7 +439,7 @@
       const k = getApiKey();
       if (k) setStatus('key-status', '保存済み：' + maskKey(k) + '（このブラウザの中だけに保存されています）', 'ok');
       else setStatus('key-status', 'APIキーがまだ保存されていません。', 'warn');
-      $('api-key').placeholder = k ? '保存済み（変更するときは、新しいキーを貼り付けて「保存」）' : 'AIza で始まるAPIキーを貼り付け';
+      $('api-key').placeholder = k ? '保存済み（変更するときは、新しいキーを貼り付けて「保存」）' : 'AIzaなど で始まるAPIキーを貼り付け';
     }
     function saveApiKey() {
       const v = $('api-key').value.trim();
@@ -448,7 +448,7 @@
       try { localStorage.setItem(KEY_STORAGE, v); } catch (e) { setStatus('key-status', 'このブラウザでは保存できませんでした（プライベートモードなど）。', 'err'); return; }
       $('api-key').value = '';
       refreshKeyStatus();
-      if (!/^AIza/.test(v)) setStatus('key-status', '保存しました：' + maskKey(v) + '。ただし、Googleのキーは通常「AIza」で始まります。「キーを確認」で確かめてください。', 'warn');
+      if (!/^AIza|AQ\.)/.test(v)) setStatus('key-status', '保存しました：' + maskKey(v) + '。ただし、Googleのキーは通常「AIza」などで始まります。「キーを確認」で確かめてください。', 'warn');
       toast('APIキーを保存しました');
     }
     function clearApiKey() {
